@@ -520,9 +520,47 @@ CORnet-S and CLIP parameters are frozen during training. The original Img2EEG ar
 
 ---
 
-## Img2EEG weights download
+## Model weights and pretrained dependencies
 
-Pretrained Img2EEG checkpoints are available here: [Img2EEG_weights_download_link](https://drive.google.com/drive/folders/17jCHii8t4ykwdcSeiNclHyQyVfrjD0y0?usp=sharing).
+### Released model weights
+
+All model weights trained or fine-tuned in this study are publicly available through the download link below.
+
+The released checkpoints include:
+
+- **Full Img2EEG models:** 10 participant-specific Img2EEG checkpoints, one for each THINGS-EEG2 participant.
+- **Non-face-trained Img2EEG models:** 10 participant-specific checkpoints trained after removing the face-concept images and their corresponding EEG responses from the THINGS-EEG2 training set.
+- **ReAlnet-ALL models:** checkpoints used for the downstream ImageNet-SimEEG-guided model-alignment analyses.
+
+Model weights are available here: [Img2EEG_weights_download_link](https://drive.google.com/drive/folders/17jCHii8t4ykwdcSeiNclHyQyVfrjD0y0?usp=sharing).
+
+The feature-ablation analyses reported in the manuscript do **not** require separate trained checkpoints. These analyses were performed at inference time by selectively replacing individual feature representations in the corresponding trained full Img2EEG models while keeping all model parameters fixed.
+
+### Third-party pretrained dependencies
+
+Img2EEG also uses several publicly available pretrained models and feature representations. These models were not trained or fine-tuned as part of the present study, and their original pretrained weights are therefore not redistributed in this repository. Instead, the code downloads or loads them from their original public sources.
+
+The external pretrained dependencies are:
+
+- **CORnet-S** — pretrained visual backbone used to extract hierarchical visual representations from the V1, V2, and V4 stages. The scripts automatically download the pretrained CORnet-S checkpoint when first run.
+- **CLIP ViT-B/32** — pretrained image encoder used to extract visual-semantic image representations.
+- **BLIP-2 OPT-2.7B** — pretrained vision-language model used to generate image captions during feature preparation.
+- **MPNet (`sentence-transformers/all-mpnet-base-v2`)** — pretrained sentence encoder used to convert image captions into image-description embeddings.
+- **GloVe 840B, 300-dimensional vectors** — pretrained word embeddings used to represent object-concept labels.
+
+The exact model identifiers, preprocessing procedures, and loading instructions are provided in the corresponding preparation, training, and inference scripts.
+
+### Using the released Img2EEG checkpoints
+
+The repository provides an inference pipeline for generating individualized EEG predictions for new visual stimuli. Given:
+
+1. an input image;
+2. its object-concept label; and
+3. an image caption,
+
+the pipeline processes these inputs through the pretrained feature extractors and a released participant-specific Img2EEG checkpoint, returning a simulated EEG response with 17 posterior channels × 50 time points spanning 0–500 ms after stimulus onset.
+
+By running the same stimulus through all 10 released participant-specific checkpoints, users can generate 10 individualized simulated EEG responses without retraining Img2EEG.
 
 ---
 
